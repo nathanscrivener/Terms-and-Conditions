@@ -7,9 +7,9 @@
 
     {% seo %}
     <meta name="theme-color" content="#1F2A44">
-    <link rel="icon" href="{{ site.baseurl }}/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="{{ site.baseurl }}/assets/brand/favicon.svg?v=queensides-s" sizes="any" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/brand/apple-touch-icon.png" sizes="180x180">
+    <link rel="icon" href="{{ site.baseurl }}/assets/brand/favicon-32.png?v=homes" sizes="32x32" type="image/png">
+    <link rel="icon" href="{{ site.baseurl }}/assets/brand/favicon.svg?v=homes" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/brand/apple-touch-icon.png?v=homes" sizes="180x180">
     <link rel="manifest" href="{{ site.baseurl }}/assets/brand/site.webmanifest">
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/brand.css?v={{ site.github.build_revision }}">
     <!--[if lt IE 9]>
@@ -18,11 +18,14 @@
     {% include head-custom.html %}
   </head>
   <body>
-    <!-- Brand header: navy bar with the CSS-built angled paper panel and Queensides lettering -->
+    <!-- Brand header: the logo on white, as on scrivener.co.nz -->
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand-queensides" href="{{ "/" | relative_url }}">
-          <img src="{{ site.baseurl }}/assets/brand/queensides-paper-header.svg" alt="Scrivener Residential">
+        <a class="brand" href="{{ "/" | relative_url }}">
+          <picture>
+            <source media="(max-width: 767px)" srcset="{{ site.baseurl }}/assets/brand/logo-small.svg">
+            <img src="{{ site.baseurl }}/assets/brand/logo.svg" alt="Scrivener Residential" width="382" height="75">
+          </picture>
         </a>
       </div>
     </header>
@@ -37,7 +40,10 @@
 
     <footer>
       <div class="footer-inner">
-        <img class="brand-footer-logo" src="{{ site.baseurl }}/assets/brand/queensides-footer.svg" alt="Scrivener Residential" width="168">
+        <picture>
+          <source media="print" srcset="{{ site.baseurl }}/assets/brand/logo.svg">
+          <img class="brand-footer-logo" src="{{ site.baseurl }}/assets/brand/logo-on-navy.svg" alt="Scrivener Residential" width="382" height="75">
+        </picture>
         <div class="footer-meta">
           <p class="footer-meta-strong">Last Updated: {{ site.time | date: "%Y-%m-%d %H:%M:%S %Z" }}</p>
           <p>Version: {{ site.github.build_revision | slice: 0, 7 }}</p>
